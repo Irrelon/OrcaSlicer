@@ -320,7 +320,11 @@ inline bool ascii_iequals(std::string_view a, std::string_view b)
 }
 
 // Orca: custom protocal support utils
-inline bool is_orca_open(const std::string& url) { return boost::starts_with(url, "orcaslicer://open"); }
+// Irrelon fork: also accepts its own scheme, which it registers instead of orcaslicer:// so it can sit beside stock OrcaSlicer.
+inline bool is_orca_open(const std::string& url)
+{
+    return boost::starts_with(url, "orcaslicer://open") || boost::starts_with(url, "orcaslicerirrelon://open");
+}
 inline bool is_prusaslicer_open(const std::string& url) { return boost::starts_with(url, "prusaslicer://open"); }
 inline bool is_bambustudio_open(const std::string& url) { return boost::starts_with(url, "bambustudio://open") || boost::starts_with(url, "bambustudioopen://"); }
 inline bool is_cura_open(const std::string& url) { return boost::starts_with(url, "cura://open"); }
