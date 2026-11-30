@@ -22,12 +22,12 @@ struct LatestRelease
 struct ReleaseCheckResult
 {
     ReleaseCheckOutcome outcome = ReleaseCheckOutcome::Unusable;
-    LatestRelease       release; // Filled only for NewerRelease.
+    LatestRelease release; // Filled only for NewerRelease.
 };
 
 // Judges the reply of GitHub's "latest release" endpoint against the running version.
 // Release tags are semantic versions, with or without a leading "v".
-ReleaseCheckResult check_latest_release(const std::string &current_version, unsigned http_status, const std::string &body);
+ReleaseCheckResult check_latest_release(const std::string& current_version, unsigned http_status, const std::string& body);
 
 } // namespace Slic3r
 

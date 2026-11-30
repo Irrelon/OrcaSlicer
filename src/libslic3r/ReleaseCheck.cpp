@@ -18,13 +18,13 @@ boost::optional<Semver> parse_release_tag(std::string tag)
 }
 
 // GitHub sends null for a release without a description.
-std::string string_field(const nlohmann::json &object, const char *key)
+std::string string_field(const nlohmann::json& object, const char* key)
 {
     const auto it = object.find(key);
     return it != object.end() && it->is_string() ? it->get<std::string>() : std::string();
 }
 
-ReleaseCheckResult unusable(const std::string &reason)
+ReleaseCheckResult unusable(const std::string& reason)
 {
     BOOST_LOG_TRIVIAL(warning) << "Version check: " << reason;
     return {};
@@ -32,7 +32,7 @@ ReleaseCheckResult unusable(const std::string &reason)
 
 } // namespace
 
-ReleaseCheckResult check_latest_release(const std::string &current_version, unsigned http_status, const std::string &body)
+ReleaseCheckResult check_latest_release(const std::string& current_version, unsigned http_status, const std::string& body)
 {
     if (http_status == 404) {
         BOOST_LOG_TRIVIAL(info) << "Version check: the repository has no releases yet";
@@ -49,8 +49,8 @@ ReleaseCheckResult check_latest_release(const std::string &current_version, unsi
     if (!reply.is_object() || !reply.contains("tag_name") || !reply["tag_name"].is_string())
         return unusable("the reply has no release tag");
 
-    const std::string tag    = reply["tag_name"].get<std::string>();
-    const auto        latest = parse_release_tag(tag);
+    const std::string tag = reply["tag_name"].get<std::string>();
+    const auto latest     = parse_release_tag(tag);
     if (!latest)
         return unusable("the release tag `" + tag + "` is not a semantic version");
 

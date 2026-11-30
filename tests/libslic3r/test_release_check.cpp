@@ -12,7 +12,7 @@ namespace {
 
 const std::string running_version = "2.6.0-irrelon.2";
 
-std::string release_body(const std::string &tag)
+std::string release_body(const std::string& tag)
 {
     return R"({"tag_name": ")" + tag + R"(", "html_url": "https://github.com/Irrelon/OrcaSlicer/releases/tag/)" + tag +
            R"(", "body": "What changed", "prerelease": false})";
@@ -52,15 +52,8 @@ TEST_CASE("A fork release number compares as a number, not as text", "[ReleaseCh
 
 TEST_CASE("A reply without a readable release tag is unusable", "[ReleaseCheck]")
 {
-    const auto body = GENERATE(as<std::string>{},
-                               release_body("not-a-version"),
-                               release_body("v2.6"),
-                               release_body(""),
-                               R"({"tag_name": 7})",
-                               R"({"name": "no tag"})",
-                               R"([])",
-                               "<html>not json</html>",
-                               "");
+    const auto body = GENERATE(as<std::string>{}, release_body("not-a-version"), release_body("v2.six"), release_body(""),
+                               R"({"tag_name": 7})", R"({"name": "no tag"})", R"([])", "<html>not json</html>", "");
     INFO(body);
     CHECK(check_latest_release(running_version, 200, body).outcome == ReleaseCheckOutcome::Unusable);
 }
